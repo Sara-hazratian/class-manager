@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ClassPilot — دفتر مدیریت کلاسی</title>
-<meta name="theme-color" content="#FCF6EE" />
-<link rel="manifest" href="manifest.webmanifest?v=5" />
-<link rel="icon" href="icons/icon-192.png?v=5" type="image/png" />
-<link rel="icon" href="icons/favicon.png?v=5" type="image/png" sizes="32x32" />
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=5" />
+<title>قلم یار — سامانه مدیریت کلاس</title>
+<meta name="theme-color" content="#F4F7FB" />
+<link rel="manifest" href="manifest.webmanifest?v=7" />
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="icons/favicon.ico" sizes="any" />
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="ClassPilot" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<meta name="apple-mobile-web-app-title" content="قلم یار" />
+<link rel="preload" href="assets/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/fonts.css" />
 <link rel="stylesheet" href="css/tokens.css" />
 <link rel="stylesheet" href="css/base.css" />
 <link rel="stylesheet" href="css/layout.css" />
@@ -51,88 +51,19 @@
   <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
 </svg>
 
-<!-- ===== AUTH SCREEN — sign in / sign up, populated by js/auth.js ===== -->
+<!-- ===== AUTH SCREEN — populated by js/features/auth.js ===== -->
 <div id="auth-screen"></div>
 
-<!-- ===== SETUP SCREEN — populated by js/setup.js after sign-in/sign-up ===== -->
+<!-- ===== SETUP SCREEN — populated by js/features/setup.js ===== -->
 <div id="setup-screen" hidden></div>
-
-<!-- ===== PARENT VIEW — read-only ===== -->
-<div id="parent-screen" hidden style="min-height:100vh;background:var(--color-bg)">
-  <header class="app-header">
-    <div style="display:flex;align-items:center;gap:12px">
-      <img src="icons/logo-horizontal.png" alt="ClassPilot" style="height:34px;width:auto" />
-      <div style="width:1px;height:28px;background:var(--color-border)"></div>
-      <h1 class="app-header__teacher" style="margin:0">پنل اولیا</h1>
-    </div>
-    <button type="button" class="btn btn--secondary btn--sm" id="parent-sign-out">خروج</button>
-  </header>
-  <main class="main-content">
-    <section class="panel" style="margin-bottom:var(--space-5)">
-      <div class="panel__header"><h2>افزودن فرزند</h2></div>
-      <form id="parent-add-child-form" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
-        <div style="flex:1;min-width:200px">
-          <label for="parent-national-id">کد ملی دانش‌آموز</label>
-          <input type="text" id="parent-national-id" inputmode="numeric" maxlength="10" placeholder="۱۰ رقم" required />
-        </div>
-        <div style="flex:1;min-width:200px">
-          <label for="parent-code">کد دعوت (از معلم بگیرید)</label>
-          <input type="text" id="parent-code" maxlength="8" placeholder="مثلاً a1b2c3d4" autocomplete="off" required style="direction:ltr;text-align:left" />
-        </div>
-        <button type="submit" class="btn btn--primary">افزودن</button>
-      </form>
-      <p id="parent-add-error" style="color:var(--color-danger);font-size:12.5px;margin-top:8px;min-height:1em"></p>
-    </section>
-
-    <div class="empty-state" id="parent-empty" hidden>
-      <p class="empty-state__text">هنوز فرزندی اضافه نکرده‌اید — کد ملی و کد دعوتی را که معلم به شما داده در بالا وارد کنید.</p>
-    </div>
-
-    <div id="parent-pro-lock" hidden>
-      <div class="pro-lock" role="status">
-        <span class="pro-badge">Pro</span>
-        <p class="pro-lock__text">مشاهدهٔ وضعیت آموزشی فرزند به اشتراک Pro معلم نیاز دارد.</p>
-        <p class="pro-lock__sub">فرزند شما به معلم وصل است؛ پس از فعال‌شدن اشتراک، اطلاعات خودکار نمایش داده می‌شود.</p>
-      </div>
-    </div>
-
-    <div id="parent-content" hidden>
-      <div id="parent-tomorrow-plan" hidden style="background:var(--color-primary-tint);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin-bottom:var(--space-4);display:flex;align-items:center;gap:10px">
-        <span style="font-size:20px">📅</span>
-        <div style="font-size:13.5px;font-weight:700;color:var(--color-primary-dark)" id="parent-tomorrow-plan-text"></div>
-      </div>
-      <div class="pill-tabs" id="parent-child-tabs" style="margin-bottom:var(--space-4)"></div>
-      <button type="button" class="btn btn--ghost btn--sm" id="parent-unlink-btn" style="margin-bottom:var(--space-4);color:var(--color-danger)">این دانش‌آموز اشتباه است؟ قطع ارتباط</button>
-      <div class="pill-tabs" id="parent-period-tabs" style="margin-bottom:var(--space-5)">
-        <button type="button" class="pill-tab is-active" data-period="weekly">هفتگی</button>
-        <button type="button" class="pill-tab" data-period="monthly">ماهانه</button>
-        <button type="button" class="pill-tab" data-period="term1">نیمسال اول</button>
-        <button type="button" class="pill-tab" data-period="term2">نیمسال دوم</button>
-      </div>
-      <div id="parent-month-picker" hidden style="margin-bottom:var(--space-4);max-width:200px">
-        <label for="parent-month-select">ماه</label>
-        <select id="parent-month-select" class="select-control"></select>
-      </div>
-      <div id="parent-report"></div>
-
-      <section class="panel" style="margin-top:var(--space-5)">
-        <div class="panel__header">
-          <h2>روند پیشرفت تحصیلی</h2>
-          <select id="parent-progress-subject" class="select-control" style="width:auto"></select>
-        </div>
-        <div id="parent-progress-chart"></div>
-      </section>
-    </div>
-  </main>
-</div>
 
 <!-- ===== ADMIN / VICE-PRINCIPAL / راهبر / سرگروه VIEW ===== -->
 <!-- ===== APP SHELL — Phase 3+ fill in the real dashboard/pages ===== -->
 <div id="app" hidden>
   <aside class="sidebar">
     <div class="sidebar__brand">
-      <span class="brand__mark" style="background:none;box-shadow:none"><img src="icons/icon-192.png" alt="ClassPilot" style="width:100%;height:100%;object-fit:contain;border-radius:inherit" /></span>
-      <span class="brand__title">ClassPilot<small>دفتر مدیریت کلاسی</small></span>
+      <span class="brand__mark brand__mark--image"><img src="icons/qalam-yar-icon.svg" alt="" /></span>
+      <span class="brand__title">قلم یار<small>سامانه مدیریت کلاس</small></span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-tab is-active" data-view="dashboard"><svg class="icon"><use href="#i-grid"/></svg><span class="nav-tab__label">داشبورد</span></button>
@@ -152,8 +83,7 @@
   <div class="workspace">
     <header class="app-header">
       <div style="display:flex;align-items:center;gap:12px">
-        <img src="icons/logo-horizontal.png" alt="ClassPilot" style="height:34px;width:auto;flex-shrink:0" />
-        <div style="width:1px;height:28px;background:var(--color-border);flex-shrink:0"></div>
+        <span class="header-brand-mark"><img src="icons/qalam-yar-icon.svg" alt="" /></span>
         <div>
           <p class="app-header__school" id="header-school"></p>
           <h1 class="app-header__teacher" id="header-teacher"></h1>
@@ -161,6 +91,12 @@
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px">
+        <div class="theme-picker" data-theme-picker>
+          <button type="button" class="theme-picker__trigger" data-theme-trigger aria-label="انتخاب رنگ پوسته" aria-expanded="false">
+            <span class="theme-picker__current"></span>
+          </button>
+          <div class="theme-picker__menu" data-theme-menu></div>
+        </div>
         <button type="button" class="icon-btn" data-mode-toggle aria-label="تغییر حالت روشن و تیره" aria-pressed="false" style="width:44px;height:44px;border-radius:50%;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-ink);display:grid;place-items:center;padding:0">
           <svg class="icon mode-moon" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></svg><svg class="icon mode-sun" viewBox="0 0 24 24" style="width:20px;height:20px"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
         </button>
@@ -206,7 +142,7 @@
           <div style="display:flex;flex-direction:column;gap:var(--space-5)">
             <section class="panel">
               <div class="panel__header"><h2>کارهای فردا <span class="pro-badge">Pro</span> <span id="tomorrow-plan-date" style="font-size:12px;font-weight:600;color:var(--color-ink-faint)"></span></h2></div>
-              <p style="font-size:11.5px;color:var(--color-ink-faint);margin-bottom:var(--space-3)">هر کار را جدا بنویسید و «افزودن» بزنید؛ برای اولیای همین کلاس هم قابل مشاهده است و تا پایان فردا می‌ماند.</p>
+              <p style="font-size:11.5px;color:var(--color-ink-faint);margin-bottom:var(--space-3)">هر کار را جدا بنویسید و «افزودن» بزنید؛ برنامه تا پایان فردا می‌ماند.</p>
               <div id="tomorrow-plan-lock" hidden></div>
               <div id="tomorrow-plan-form" style="display:flex;gap:8px">
                 <input type="text" id="tomorrow-plan-input" placeholder="مثلاً امتحان املا" maxlength="120" style="flex:1" />
@@ -331,10 +267,13 @@
           </div>
           <div class="pill-tabs" id="kind-tabs" style="margin-bottom:var(--space-4)"></div>
 
-          <div id="eval-range-picker" class="panel" style="background:var(--color-primary-tint);border:none;padding:12px 16px;margin-bottom:var(--space-4);display:flex;align-items:center;gap:8px;flex-wrap:wrap" hidden></div>
-          <div class="panel" style="background:var(--color-primary-tint);border:none;padding:12px 16px;margin-bottom:var(--space-4);display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <span style="font-size:12.5px;color:var(--color-ink-soft);font-weight:700">موضوع این ارزشیابی چیست؟ <span style="color:var(--color-danger)">*</span></span>
-            <input type="text" id="eval-topic" required placeholder="مثلاً کسرها (برای تحلیل عملکرد کلاس لازم است)" style="flex:1;min-width:200px" />
+          <div id="eval-range-picker" class="eval-range-picker" hidden></div>
+          <div class="eval-topic">
+            <div class="eval-topic__copy">
+              <label class="eval-topic__label" for="eval-topic">موضوع این ارزشیابی چیست؟ <span aria-hidden="true">*</span></label>
+              <p class="eval-topic__hint" id="eval-topic-hint">برای تحلیل عملکرد کلاس لازم است.</p>
+            </div>
+            <input class="eval-topic__input" type="text" id="eval-topic" required aria-describedby="eval-topic-hint" placeholder="مثلاً مبحث کسرها" />
           </div>
 
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
@@ -641,8 +580,8 @@
       <input type="text" id="student-name" required placeholder="مثلاً سارا احمدی" />
       <label for="student-national-id">کد ملی</label>
       <input type="text" id="student-national-id" required inputmode="numeric" maxlength="10" placeholder="۱۰ رقم" />
-      <label for="student-phone">شماره تماس والدین (اختیاری)</label>
-      <input type="tel" id="student-phone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" />
+      <label for="student-phone">شماره تماس (اختیاری)</label>
+      <input type="tel" id="student-phone" inputmode="numeric" autocomplete="tel-national" maxlength="11" pattern="[0-9]{0,11}" placeholder="۰۹۱۲۳۴۵۶۷۸۹" />
       <p style="font-size:11px;color:var(--color-ink-faint);margin:4px 0 0">گروه دانش‌آموز را بعداً از تب «گروه‌بندی» مشخص کنید.</p>
       <label for="student-notes">یادداشت</label>
       <textarea id="student-notes" placeholder="اختیاری…"></textarea>
@@ -663,8 +602,8 @@
 <!-- SheetJS — for generating real .xlsx files (Reports → خروجی اکسل) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
-<!-- Supabase client — for the multi-user backend (Teacher + Parent roles) -->
+<!-- Supabase client -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/core/app.js"></script>
 </body>
 </html>

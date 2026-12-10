@@ -1,0 +1,14 @@
+{
+  "name": "ghalam-yar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "قلم یار — سامانه مدیریت کلاس درس",
+  "scripts": {
+    "start": "http-server . -p 4173 -c-1",
+    "dev": "http-server . -p 4173 -c-1",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

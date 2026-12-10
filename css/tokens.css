@@ -14,15 +14,15 @@
 
 :root {
   /* ---------- Neutral surface & text — گرم و کرمی (تم جدید) ---------- */
-  --color-bg: #FCF6EE;
-  --color-bg-alt: #F6EEE2;
-  --color-surface: #FFFDF9;
-  --color-surface-alt: #F8F0E4;
-  --color-ink: #2D2420;
-  --color-ink-soft: #76675A;
-  --color-ink-faint: #A09080;
-  --color-border: #EBDFD0;
-  --color-border-strong: #DCCDB9;
+  --color-bg: #F4F7FB;
+  --color-bg-alt: #EDF2F8;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F7F9FC;
+  --color-ink: #172033;
+  --color-ink-soft: #667085;
+  --color-ink-faint: #98A2B3;
+  --color-border: #E4E9F1;
+  --color-border-strong: #CED6E2;
 
   /* ---------- Semantic colors (status meanings, theme-independent) ---------- */
   --color-success: #5E8450;
@@ -37,11 +37,11 @@
   --color-plum-tint: #EFE5F0;
 
   --overlay: rgba(45,36,32,.5);
-  --header-bg: rgba(252,246,238,.86);
+  --header-bg: rgba(255,255,255,.88);
 
   /* ---------- Type ---------- */
-  --font-body: 'Vazirmatn', Tahoma, sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'Vazirmatn', Tahoma, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Vazirmatn', monospace;
 
   /* ---------- Scale ---------- */
   --radius-xs: 8px; --radius-sm: 12px; --radius-md: 16px; --radius-lg: 20px; --radius-xl: 24px; --radius-pill: 999px;
@@ -69,8 +69,8 @@
   --gradient-brand: linear-gradient(135deg, #B04A2B, #B04A2B);
 }
 [data-theme="blue"] {
-  --color-primary: #2F6FED; --color-primary-dark: #1E4FC4; --color-primary-tint: #E3ECFE;
-  --gradient-brand: linear-gradient(135deg, #2F6FED 0%, #6AA3FF 100%);
+  --color-primary: #4F46E5; --color-primary-dark: #3730A3; --color-primary-tint: #EEF2FF;
+  --gradient-brand: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
 }
 [data-theme="green"] {
   --color-primary: #22A06B; --color-primary-dark: #16804F; --color-primary-tint: #DEF7EC;
@@ -85,14 +85,14 @@
   --gradient-brand: linear-gradient(135deg, #E8862F 0%, #F4B36A 100%);
 }
 [data-theme="teal"] {
-  --color-primary: #17A2A2; --color-primary-dark: #0F7E7E; --color-primary-tint: #DEF5F5;
-  --gradient-brand: linear-gradient(135deg, #17A2A2 0%, #5FCACA 100%);
+  --color-primary: #0891B2; --color-primary-dark: #0E7490; --color-primary-tint: #ECFEFF;
+  --gradient-brand: linear-gradient(135deg, #0891B2 0%, #22B8D1 100%);
 }
 
 /* Default before Setup has run (Setup itself always shows a neutral/blue hero) */
 html:not([data-theme]) {
-  --color-primary: #B04A2B; --color-primary-dark: #8F3A20; --color-primary-tint: #F6E2D4;
-  --gradient-brand: linear-gradient(135deg, #B04A2B, #B04A2B);
+  --color-primary: #4F46E5; --color-primary-dark: #3730A3; --color-primary-tint: #EEF2FF;
+  --gradient-brand: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
 }
 
 /* ============================================================
@@ -100,25 +100,21 @@ html:not([data-theme]) {
    ============================================================ */
 html[data-mode="dark"] {
   color-scheme: dark;
-  --color-bg: #1E1914; --color-bg-alt: #261F19; --color-surface: #2A231C; --color-surface-alt: #231D17;
-  --color-ink: #F2E8DC; --color-ink-soft: #B5A593; --color-ink-faint: #8A7B6C;
-  --color-border: #3A3128; --color-border-strong: #4A3F34;
-  --color-success: #9DB88A; --color-success-tint: #2B3326;
-  --color-warning: #DDAA4D; --color-warning-tint: #3A2F1B;
-  --color-danger: #E5785A; --color-danger-tint: #3D241D;
-  --color-info: #8DB0BC; --color-info-tint: #222F33;
-  --color-plum: #BE9CC4; --color-plum-tint: #33283A;
-  --overlay: rgba(0,0,0,.62);
-  --header-bg: rgba(30,25,20,.86);
-  --shadow-1: 0 1px 2px rgba(0,0,0,.4);
-  --shadow-2: 0 4px 14px rgba(0,0,0,.35);
-  --shadow-3: 0 18px 40px rgba(0,0,0,.5);
+  --color-bg: #111827; --color-bg-alt: #172033; --color-surface: #1F2937; --color-surface-alt: #182235;
+  --color-ink: #F8FAFC; --color-ink-soft: #C2CAD8; --color-ink-faint: #8F9BAA;
+  --color-border: #303B4D; --color-border-strong: #465269;
+  --color-success: #86C9A6; --color-success-tint: #173B2D;
+  --color-warning: #E8B45C; --color-warning-tint: #41331A;
+  --color-danger: #F1998E; --color-danger-tint: #442925;
+  --color-info: #93BDE2; --color-info-tint: #20354A;
+  --color-plum: #C4A7E7; --color-plum-tint: #382B49;
+  --overlay: rgba(2,6,23,.72);
+  --header-bg: rgba(17,24,39,.88);
+  --shadow-1: 0 1px 2px rgba(0,0,0,.28);
+  --shadow-2: 0 8px 24px rgba(0,0,0,.22);
+  --shadow-3: 0 18px 42px rgba(0,0,0,.38);
 }
-html[data-mode="dark"][data-theme="clay"], html[data-mode="dark"]:not([data-theme]) {
-  --color-primary: #E58A66; --color-primary-dark: #F0A585; --color-primary-tint: #3A2A22;
-  --gradient-brand: linear-gradient(135deg, #E58A66, #E58A66);
+html[data-mode="dark"][data-theme="clay"] {
+  --color-primary: #F1998E; --color-primary-dark: #FDBDB5; --color-primary-tint: #442925;
+  --gradient-brand: linear-gradient(135deg, #D96C55, #F1998E);
 }
-html[data-mode="dark"] .btn--primary, html[data-mode="dark"] .pill-tab.is-active,
-html[data-mode="dark"] .cal-day.is-selected, html[data-mode="dark"] .today-schedule__period,
-html[data-mode="dark"] .student-card__avatar, html[data-mode="dark"] .pro-lock .pro-badge,
-html[data-mode="dark"] .plan-card__ribbon { color: #1E1914; }
