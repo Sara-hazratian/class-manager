@@ -8,13 +8,159 @@
   position: fixed; inset: 0; z-index: 100;
   display: grid; place-items: center;
   overflow-y: auto;
-  background:
-    radial-gradient(900px 500px at 15% -10%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent),
-    radial-gradient(700px 400px at 100% 0%, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent),
-    var(--color-bg);
+  background: #0E1B2F;
   padding: var(--space-6);
 }
+#auth-screen { background: var(--color-bg); }
 #auth-screen[hidden], #setup-screen[hidden], #pending-screen[hidden], #superadmin-redirect-screen[hidden] { display: none; }
+
+/* ---------- Authentication role screen ---------- */
+.auth-card {
+  position: relative;
+  width: min(440px, calc(100vw - 32px));
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 55px rgba(3, 10, 25, .34);
+  padding: 34px 36px 32px;
+  color: var(--color-ink);
+}
+.auth-card__header {
+  margin-top: 108px;
+  text-align: right;
+}
+.auth-card__header h1 {
+  font-size: 43px;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  margin-bottom: 10px;
+  color: var(--color-ink);
+}
+.auth-card__header p {
+  color: var(--color-ink-soft);
+  font-size: 17px;
+  font-weight: 600;
+}
+.auth-theme-toggle {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+  display: grid;
+  place-items: center;
+}
+.auth-theme-toggle:hover { background: var(--color-surface-alt); }
+.auth-theme-toggle .icon { width: 20px; height: 20px; }
+.auth-theme-toggle__sun { display: none; }
+html[data-mode="dark"] .auth-theme-toggle__moon { display: none; }
+html[data-mode="dark"] .auth-theme-toggle__sun { display: block; }
+.auth-role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 64px;
+  border-block: 1px solid var(--color-border);
+}
+.auth-role-card {
+  min-height: 116px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  text-align: right;
+  padding: 18px 0;
+  transition: color .15s, background .15s;
+}
+.auth-role-card:last-child { border-bottom: 0; }
+.auth-role-card:hover,
+.auth-role-card.is-selected { color: var(--color-primary); }
+.auth-role-card__copy { display: flex; flex-direction: column; gap: 5px; }
+.auth-role-card__copy strong { font-size: 27px; line-height: 1.35; }
+.auth-role-card__copy small {
+  color: var(--color-ink-soft);
+  font-size: 13.5px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+.auth-role-card.is-selected .auth-role-card__copy strong { color: var(--color-primary); }
+.auth-role-card__radio {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 5px var(--color-surface);
+  transition: border-color .15s, background .15s;
+}
+.auth-role-card.is-selected .auth-role-card__radio {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+.auth-invite-label { margin: 18px 0 6px; color: var(--color-ink-soft); font-size: 12px; }
+.auth-invite-label span { font-weight: 500; }
+.auth-invite-input { min-height: 44px; direction: ltr; text-align: left; }
+.auth-sign-out { width: 100%; margin-top: 6px; border: 0; background: transparent; color: var(--color-ink-soft); font: inherit; font-size: 12px; }
+.auth-sign-out:hover { color: var(--color-danger); }
+.auth-card__actions {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.auth-google-btn {
+  width: 100%;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #00C49A;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 12px 24px -12px rgba(0, 196, 154, .55);
+  transition: transform .1s var(--ease-spring), filter .15s, opacity .15s;
+}
+.auth-google-btn:not(:disabled):active { transform: scale(.985); }
+.auth-google-btn:not(:disabled):hover { filter: brightness(1.05); }
+.auth-google-btn:disabled {
+  cursor: not-allowed;
+  background: rgba(0, 196, 154, .18);
+  color: #7E91A9;
+  box-shadow: none;
+}
+.auth-google-btn__icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  color: #4285F4;
+  display: grid;
+  place-items: center;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}
+.auth-error {
+  min-height: 20px;
+  margin-top: 8px;
+  color: var(--color-danger);
+  font-size: 12px;
+  text-align: center;
+}
 
 /* On phone-sized screens, the card becomes a true full-screen page —
    edge to edge, sized to the viewport — instead of a floating card with a
@@ -23,7 +169,26 @@
    different heights, and centering would make the whole card visibly
    jump up/down every time the person switches between them. */
 @media (max-width: 640px) {
-  #auth-screen, #setup-screen { padding: 0; align-items: stretch; background: var(--color-surface); }
+  #auth-screen { padding: 22px; align-items: start; }
+  #setup-screen { padding: 22px; align-items: center; background: #0E1B2F; }
+  .auth-card {
+    width: 100%;
+    min-height: calc(100vh - 44px);
+    min-height: calc(100dvh - 44px);
+    border: 1px solid rgba(183, 204, 235, .12);
+    border-radius: 42px;
+    box-shadow: var(--shadow-2);
+    padding: max(24px, env(safe-area-inset-top, 0px) + 16px) 36px max(22px, env(safe-area-inset-bottom, 0px) + 18px);
+  }
+  .auth-card__header { margin-top: 96px; }
+  .auth-card__header h1 { font-size: 42px; }
+  .auth-card__header p { font-size: 17px; }
+  .auth-role-list { margin-top: 58px; }
+  .auth-role-card { min-height: 112px; }
+  .auth-role-card__copy strong { font-size: 27px; }
+  .auth-role-card__copy small { font-size: 14px; }
+  .auth-theme-toggle { top: 17px; left: 20px; }
+  .auth-google-btn { min-height: 66px; }
   .setup-card {
     min-height: 100vh; min-height: 100dvh; border-radius: 0; box-shadow: none; max-width: none;
     display: flex; flex-direction: column; justify-content: flex-start;
@@ -31,12 +196,13 @@
   }
 }
 
+@media (max-height: 760px) and (min-width: 641px) {
+  #auth-screen { align-items: start; padding-block: 18px; }
+}
+
 /* ---------- App shell ---------- */
 #app { display: flex; min-height: 100vh; }
 #app[hidden] { display: none; }
-
-#admin-screen { display: flex; min-height: 100vh; background: var(--color-bg); }
-#admin-screen[hidden] { display: none; }
 
 .sidebar {
   width: var(--sidebar-width); flex-shrink: 0;
@@ -98,7 +264,7 @@
   .sidebar__brand { justify-content: center; }
 }
 @media (max-width: 720px) {
-  #app, #admin-screen { flex-direction: column; }
+  #app { flex-direction: column; }
   /* منوی پایین صفحه: آیکون با برچسب زیرش، مثل پروتوتایپ */
   .sidebar { position: fixed; inset: auto 0 0 0; width: 100%; height: auto; flex-direction: row; align-items: stretch; padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px)); border-inline-end: 0; border-top: 1px solid var(--color-border); background: var(--color-bg); z-index: 50; }
   .sidebar__brand { display: none; }

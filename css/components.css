@@ -110,23 +110,17 @@ html[data-mode="dark"] .brand-wordmark { filter: brightness(1.55); }
 .stat-card--c { --stat-color: var(--color-warning); --stat-tint: var(--color-warning-tint); }
 .stat-card--d { --stat-color: var(--color-danger); --stat-tint: var(--color-danger-tint); }
 
-.dashboard-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--space-5); }
+.dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
 @media (max-width: 900px) { .dashboard-grid { grid-template-columns: 1fr; } .stat-grid { grid-template-columns: repeat(2,1fr); } }
 
-.today-schedule { display: flex; flex-direction: column; gap: var(--space-2); }
-.today-schedule__item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-alt); border: 1px solid var(--color-border); }
-.today-schedule__item--clickable { cursor: pointer; transition: transform .15s var(--ease-spring), border-color .15s, background .15s; }
-.today-schedule__item--clickable:hover { transform: translateX(-2px); border-color: var(--color-primary); background: var(--color-primary-tint); }
-.today-schedule__item--clickable:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
-.today-schedule__period { width: 30px; height: 30px; border-radius: 50%; background: var(--color-primary); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
-.today-schedule__name { font-weight: 700; font-size: 14px; }
-.today-schedule__meta { font-size: 11px; color: var(--color-ink-faint); }
-
-.task-list { display: flex; flex-direction: column; gap: var(--space-2); }
-.task-item { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px dashed var(--color-border); font-size: 13.5px; }
-.task-item:last-child { border-bottom: none; }
-.task-item input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--color-primary); }
-.task-item.is-done span { text-decoration: line-through; color: var(--color-ink-faint); }
+.todo-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.todo-list__item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--color-primary-tint); border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-ink); font-size: 13.5px; }
+html[data-mode="dark"] .todo-list__item { background: var(--color-surface-alt); }
+.todo-list__item span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.todo-list__item input[type=checkbox] { width: 18px; height: 18px; flex: 0 0 18px; accent-color: var(--color-primary); }
+.todo-list__item.is-done span { text-decoration: line-through; color: var(--color-ink-soft); }
+.todo-list__del { border: 0; background: transparent; color: var(--color-danger); font-size: 16px; line-height: 1; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+.todo-list__del:hover { background: rgba(0,0,0,.06); }
 
 /* ---------- Reports (Phase 13) ---------- */
 .report-preview { min-height: 260px; }
@@ -151,16 +145,6 @@ html[data-mode="dark"] .brand-wordmark { filter: brightness(1.55); }
 }
 
 /* ---------- Planning (Phase 12): weekly schedule grid + annual budgeting rows ---------- */
-.schedule-grid { display: grid; grid-template-columns: 90px repeat(5, 1fr); gap: 6px; }
-.schedule-grid .cell { background: var(--color-surface-alt); border-radius: var(--radius-sm); padding: 8px; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11.5px; }
-.schedule-grid .cell--head { background: var(--color-primary-tint); color: var(--color-primary-dark); font-weight: 700; }
-.schedule-grid select { padding: 6px; font-size: 11.5px; }
-@media (max-width: 900px) { .schedule-grid { grid-template-columns: 70px repeat(5, minmax(80px,1fr)); font-size: 11px; overflow-x: auto; } }
-
-.plan-grid { display: grid; gap: var(--space-3); }
-.plan-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-3); align-items: start; padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-alt); }
-.plan-row__subject { font-weight: 700; font-size: 13px; padding-top: 8px; }
-
 /* ---------- Progress (Phase 11) ---------- */
 .progress-chart { display: flex; align-items: flex-end; gap: 6px; height: 120px; padding-top: var(--space-3); }
 .progress-chart__bar { flex: 1; border-radius: 6px 6px 0 0; min-height: 4px; }
@@ -256,6 +240,11 @@ button.date-trigger:hover { border-color: var(--color-primary); }
 
 /* ---------- Jalali date picker ---------- */
 .date-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.report-date-range { display: flex; align-items: flex-end; gap: var(--space-3); flex-wrap: wrap; }
+.report-date-range[hidden] { display: none; }
+.report-date-range__field { min-width: 150px; }
+.report-date-range__field label { margin: 0 0 var(--space-1); }
+.report-date-range__button { width: 100%; justify-content: flex-start; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
 .cal-head { font-size: 11px; color: var(--color-ink-faint); font-weight: 700; padding: 4px 0; }
 .cal-day { aspect-ratio: 1; border-radius: var(--radius-sm); border: 1px solid transparent; background: none; font: inherit; font-size: 13px; color: inherit; cursor: pointer; }
@@ -272,6 +261,11 @@ button.date-trigger:hover { border-color: var(--color-primary); }
 .student-card__name { font-weight: 700; font-size: 14px; }
 .student-card__group { font-size: 11.5px; color: var(--color-ink-faint); }
 .student-card__id { font-family: var(--font-mono); font-size: 11.5px; color: var(--color-ink-soft); background: var(--color-surface-alt); border-radius: var(--radius-sm); padding: 6px 10px; }
+.student-card__top > div { min-width: 0; }
+.student-card__name { overflow-wrap: anywhere; }
+.student-card__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: auto; }
+.student-card__actions [data-profile] { grid-column: 1 / -1; }
+.student-card__actions .btn { min-width: 0; justify-content: center; padding-inline: 8px; }
 
 /* ---------- Setup page (Phase 2) ---------- */
 .setup-card { max-width: 440px; width: 100%; }
@@ -293,43 +287,81 @@ button.date-trigger:hover { border-color: var(--color-primary); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 
-/* ---- کارهای فردا: لیست با دکمه‌ی حذف ---- */
-.plan-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.plan-list__item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: var(--color-primary-tint); border-radius: var(--radius-md); font-size: 13.5px; }
-.plan-list__del { border: 0; background: transparent; color: var(--color-danger); font-size: 16px; line-height: 1; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
-.plan-list__del:hover { background: rgba(0,0,0,.06); }
+/* ---------- Student profile ---------- */
+.student-profile-modal {
+  width: min(820px, 94vw);
+  max-height: 92vh;
+  overflow: hidden;
+}
+.student-profile-body {
+  padding: var(--space-4) var(--space-6);
+  max-height: calc(92vh - 146px);
+  overflow-y: auto;
+}
+.student-profile-meta { color: var(--color-ink-faint); font-size: 12px; margin-top: 4px; }
+.student-profile-tabs { gap: 6px; overflow-x: auto; margin-bottom: var(--space-4); }
+.student-profile-tabs .pill-tab { white-space: nowrap; }
+.student-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.student-profile-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+}
+.student-profile-stat:nth-child(1) { background: var(--color-info-tint); }
+.student-profile-stat:nth-child(2) { background: var(--color-danger-tint); }
+.student-profile-stat:nth-child(3) { background: var(--color-warning-tint); }
+.student-profile-stat:nth-child(4) { background: var(--color-success-tint); }
+.student-profile-stat strong { color: var(--color-ink); font-size: 32px; font-weight: 800; line-height: 1.1; }
+.student-profile-stat span { color: var(--color-ink-soft); font-size: 12px; }
+.student-profile-section { margin-bottom: var(--space-4); }
+.student-profile-subject {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+}
+.student-profile-subject > div { display: flex; flex-direction: column; gap: 2px; }
+.student-profile-subject > div span { color: var(--color-ink-faint); font-size: 11.5px; }
+.student-profile-events { padding-inline-start: 18px; list-style: disc; }
+.student-profile-events li { margin-bottom: 9px; font-size: 13px; }
+.report-insight {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+  font-size: 13px;
+}
+.report-insight li { margin-top: 5px; }
+@media (max-width: 720px) {
+  .student-profile-modal { width: 96vw; max-height: 90dvh; }
+  .student-profile-body { padding: var(--space-3); max-height: calc(90dvh - 140px); }
+  .student-profile-tabs { margin-inline: calc(-1 * var(--space-2)); }
+  .student-profile-tabs .pill-tab { padding-inline: 10px; font-size: 11.5px; }
+}
 
 
-/* ---- Pro: نشان کوچک و پیام قفل ---- */
-.pro-badge { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .4px; line-height: 1; padding: 3px 6px; border-radius: 999px; background: var(--color-primary-tint); color: var(--color-primary-dark); vertical-align: middle; margin-inline-start: 4px; }
-.pro-lock { text-align: center; padding: var(--space-5) var(--space-4); border: 1px dashed color-mix(in srgb, var(--color-primary) 28%, var(--color-border)); border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-primary) 7%, var(--color-surface)); }
-.pro-lock .pro-badge { background: var(--color-primary); color: #fff; font-size: 11px; padding: 4px 9px; margin: 0 0 8px; }
-.pro-lock__text { font-size: 14px; font-weight: 700; color: var(--color-primary-dark); margin: 4px 0; }
-.pro-lock__sub { font-size: 12px; color: var(--color-ink-soft); margin: 2px 0 0; }
-html[data-mode="dark"] .pro-lock {
+.feature-unavailable { text-align: center; padding: var(--space-5) var(--space-4); border: 1px dashed color-mix(in srgb, var(--color-primary) 28%, var(--color-border)); border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-primary) 7%, var(--color-surface)); }
+.feature-unavailable__text { font-size: 14px; font-weight: 700; color: var(--color-primary-dark); margin: 4px 0; }
+.feature-unavailable__sub { font-size: 12px; color: var(--color-ink-soft); margin: 2px 0 0; }
+html[data-mode="dark"] .feature-unavailable {
   border-color: color-mix(in srgb, var(--color-primary) 42%, var(--color-border));
   background: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
 }
-html[data-mode="dark"] .pro-lock__text {
+html[data-mode="dark"] .feature-unavailable__text {
   color: color-mix(in srgb, var(--color-primary) 42%, white);
 }
-
-/* ---- طرح‌ها و اشتراک ---- */
-.plan-status { display:flex; flex-direction:column; gap:4px; padding:var(--space-3) var(--space-4); border:1px solid var(--color-border); border-radius:var(--radius-md); background:var(--color-surface-alt); font-size:13px; margin-bottom:var(--space-4); }
-.plan-status--active { background:var(--color-primary-tint); border-color:var(--color-primary); }
-.plan-status--pending, .plan-status--expired { border-style:dashed; }
-.plan-compare { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:var(--space-4); }
-.plan-compare th, .plan-compare td { padding:6px 8px; border-bottom:1px solid var(--color-border); text-align:center; }
-.plan-compare td:first-child { text-align:start; }
-.plan-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:var(--space-3); }
-.plan-card { position:relative; border:1px solid var(--color-border); border-radius:var(--radius-md); padding:var(--space-4); text-align:center; display:flex; flex-direction:column; gap:6px; }
-.plan-card h3 { font-size:14px; margin:0; }
-.plan-card--best { border:2px solid var(--color-primary); padding-top:var(--space-5); }
-.plan-card__ribbon { position:absolute; top:-11px; inset-inline:12px; background:var(--color-primary); color:#fff; font-size:11px; font-weight:700; border-radius:999px; padding:3px 8px; }
-.plan-card__price { font-size:17px; font-weight:800; margin:0; }
-.plan-card__note { font-size:12px; color:var(--color-ink-soft); margin:0 0 6px; }
-.plan-footnote { font-size:12px; color:var(--color-ink-soft); margin-top:var(--space-4); }
-.plan-msg { font-size:13px; font-weight:700; margin-top:var(--space-3); }
 
 /* دکمهٔ حالت روشن/تیره: ماه در حالت روشن، خورشید در حالت تیره */
 .mode-sun { display: none; }
@@ -397,6 +429,4 @@ html[data-mode="dark"] .mode-sun { display: inline-block; }
 html[data-mode="dark"] .btn--primary,
 html[data-mode="dark"] .pill-tab.is-active,
 html[data-mode="dark"] .cal-day.is-selected,
-html[data-mode="dark"] .today-schedule__period,
 html[data-mode="dark"] .student-card__avatar,
-html[data-mode="dark"] .plan-card__ribbon { color: #FFFFFF; }

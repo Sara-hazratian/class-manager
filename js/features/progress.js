@@ -6,7 +6,7 @@
    no new schema needed.
    ============================================================ */
 import { getStudents, SUBJECTS, subjectById, isPro, rpcStudentProgress, rpcStudentTrend } from "../data/store.js";
-import { $, $$, esc, proLockHTML } from "../core/ui.js";
+import { $, $$, esc, featureUnavailableHTML } from "../core/ui.js";
 import { fa, toJalali, fromJalali, JMONTHS } from "../utils/jalali.js";
 import { registerTitle, onViewChange } from "../core/router.js";
 
@@ -176,7 +176,7 @@ export async function renderProgress() {
   $("#progress-body").hidden = locked;
   const lockBox = $("#progress-lock");
   lockBox.hidden = !locked;
-  if (locked) { lockBox.innerHTML = proLockHTML("پیشرفت تحصیلی دانش‌آموزان"); return; }
+  if (locked) { lockBox.innerHTML = featureUnavailableHTML("پیشرفت تحصیلی دانش‌آموزان"); return; }
   const studentId = $("#pr-student")?.value;
   if (!studentId) {
     clearMiniStats();
@@ -185,7 +185,7 @@ export async function renderProgress() {
   }
   const token = ++renderToken;
   setBars(`<p class="empty-state empty-state--inline">در حال دریافت…</p>`);
-  const showLock = () => { $("#progress-body").hidden = true; lockBox.hidden = false; lockBox.innerHTML = proLockHTML("پیشرفت تحصیلی دانش‌آموزان"); };
+  const showLock = () => { $("#progress-body").hidden = true; lockBox.hidden = false; lockBox.innerHTML = featureUnavailableHTML("پیشرفت تحصیلی دانش‌آموزان"); };
 
   const { data, error } = await rpcStudentProgress(studentId);
   if (token !== renderToken) return;

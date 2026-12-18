@@ -59,9 +59,7 @@ export function closeModal(id) { document.getElementById(id)?.close(); }
 export function initModals() {
   $$("[data-close]").forEach(btn => btn.addEventListener("click", () => btn.closest("dialog")?.close()));
   $$("dialog.modal").forEach(d => d.addEventListener("click", e => {
-    const r = d.getBoundingClientRect();
-    const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-    if (!inside) d.close();
+    if (e.target === d) d.close();
   }));
 }
 
@@ -76,14 +74,12 @@ export function debounce(fn, ms = 400) {
 }
 
 
-/* ---- Pro: نشان کوچک و پیام «این قابلیت به اشتراک Pro نیاز دارد» ---- */
-export const PRO_BADGE_HTML = '<span class="pro-badge">Pro</span>';
-export function proLockHTML(featureName) {
+/* ---- پیام برای قابلیت‌هایی که در نسخه‌ی فعلی در دسترس نیستند ---- */
+export function featureUnavailableHTML(featureName) {
   const name = featureName ? `«${esc(featureName)}» ` : "";
-  return `<div class="pro-lock" role="status">
-    ${PRO_BADGE_HTML}
-    <p class="pro-lock__text">${name}به اشتراک Pro نیاز دارد.</p>
-    <p class="pro-lock__sub">اطلاعات و امکانات رایگان شما بدون تغییر در دسترس است.</p>
-    <button type="button" class="btn btn--primary btn--sm" data-open-plans style="margin-top:10px">مشاهدهٔ طرح‌ها و ارتقا</button>
+  return `<div class="feature-unavailable" role="status">
+    <p class="feature-unavailable__text">${name}در حال حاضر در دسترس نیست.</p>
+    <p class="feature-unavailable__sub">اطلاعات ذخیره‌شده‌ی شما بدون تغییر باقی می‌ماند.</p>
   </div>`;
 }
+export const proLockHTML = featureUnavailableHTML;

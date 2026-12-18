@@ -39,30 +39,81 @@ export function renderSchedule() {
     html += `<div class="cell cell--head">زنگ ${fa(p + 1)}</div>`;
     for (let d = 0; d < DAYS.length; d++) {
       const current = schedule[d]?.[p] || "";
+      const slot = typeof current === "string" ? { subjectId: current } : current;
+      const subjectId = slot?.subjectId || "";
       if (scheduleEditing) {
         html += `<div class="cell"><select data-day="${d}" data-period="${p}">
           <option value="">—</option>
-          ${SUBJECTS.map(s => `<option value="${s.id}" ${s.id === current ? "selected" : ""}>${s.name}</option>`).join("")}
+          ${SUBJECTS.map(s => `<option value="${s.id}" ${s.id === subjectId ? "selected" : ""}>${s.name}</option>`).join("")}
         </select></div>`;
       } else {
-        const subj = SUBJECTS.find(s => s.id === current);
-        html += `<div class="cell" style="${subj ? `background:${subj.tint};color:${subj.color};font-weight:700` : ""}">${subj ? subj.name : "—"}</div>`;
+        const subj = SUBJECTS.find(s => s.id === subjectId);
+        const hasDetails = Boolean(slot?.pageRange || slot?.homework || slot?.materials || slot?.followUp);
+        html += `<div class="cell ${subj ? "cell--scheduled" : ""}" style="${subj ? `background:${subj.tint};color:${subj.color};font-weight:700` : ""}">
+          <span>${subj ? subj.name : "—"}</span>
+          <button type="button" class="plan-detail-trigger" data-schedule-detail="${d}:${p}" aria-label="جزئیات زنگ ${fa(p + 1)} ${DAYS[d]}">${hasDetails ? "ویرایش جزئیات" : "افزودن جزئیات"}</button>
+        </div>`;
       }
     }
   }
   grid.innerHTML = html;
+  $$("[data-schedule-detail]", grid).forEach(button => button.addEventListener("click", () => {
+    const [day, period] = button.dataset.scheduleDetail.split(":").map(Number);
+    openScheduleDetails(day, period);
+  }));
 }
 
 function saveScheduleFromGrid() {
   const grid = $("#schedule-grid");
   const sc = getSchedule();
   $$("select[data-day]", grid).forEach(sel => {
-    const d = sel.dataset.day, p = Number(sel.dataset.period);
+    const d = Number(sel.dataset.day), p = Number(sel.dataset.period);
     if (!sc[d]) sc[d] = [];
-    sc[d][p] = sel.value;
+    const current = sc[d][p];
+    const slot = typeof current === "string" ? { subjectId: current } : (current || { subjectId: "" });
+    const hasDetails = Boolean(slot.pageRange || slot.homework || slot.materials || slot.followUp);
+    sc[d][p] = hasDetails ? { ...slot, subjectId: sel.value } : sel.value;
   });
   setSchedule(sc);
   document.dispatchEvent(new Event("data:changed"));
+}
+
+function openScheduleDetails(day, period) {
+  const slot = getSchedule()[day]?.[period];
+  const details = typeof slot === "object" && slot ? slot : {};
+  $("#schedule-detail-day").textContent = `${DAYS[day]} · زنگ ${fa(period + 1)}`;
+  $("#schedule-detail-page").value = details.pageRange || "";
+  $("#schedule-detail-homework").value = details.homework || "";
+  $("#schedule-detail-materials").value = details.materials || "";
+  $("#schedule-detail-follow-up").value = details.followUp || "";
+  const dialog = $("#modal-schedule-details");
+  dialog.dataset.day = String(day);
+  dialog.dataset.period = String(period);
+  dialog.showModal();
+}
+
+function saveScheduleDetails(event) {
+  event.preventDefault();
+  const dialog = $("#modal-schedule-details");
+  const day = Number(dialog.dataset.day), period = Number(dialog.dataset.period);
+  const schedule = getSchedule();
+  if (!schedule[day]) schedule[day] = [];
+  const current = schedule[day][period];
+  const subjectId = typeof current === "string" ? current : current?.subjectId || "";
+  const details = {
+    subjectId,
+    pageRange: $("#schedule-detail-page").value.trim(),
+    homework: $("#schedule-detail-homework").value.trim(),
+    materials: $("#schedule-detail-materials").value.trim(),
+    followUp: $("#schedule-detail-follow-up").value.trim(),
+  };
+  const hasDetails = Boolean(details.pageRange || details.homework || details.materials || details.followUp);
+  schedule[day][period] = hasDetails ? details : subjectId;
+  setSchedule(schedule);
+  document.dispatchEvent(new Event("data:changed"));
+  dialog.close();
+  renderSchedule();
+  toast("جزئیات برنامه ذخیره شد");
 }
 
 function enterScheduleEdit() { scheduleEditing = true; renderSchedule(); }
@@ -288,6 +339,7 @@ export function initPlanning() {
   $("#btn-edit-schedule")?.addEventListener("click", enterScheduleEdit);
   $("#btn-save-schedule")?.addEventListener("click", commitScheduleEdit);
   $("#btn-cancel-schedule")?.addEventListener("click", cancelScheduleEdit);
+  $("#schedule-detail-form")?.addEventListener("submit", saveScheduleDetails);
 
   $("#budget-subject")?.addEventListener("change", () => { budgetSubjectId = $("#budget-subject").value; renderBudget(); });
 

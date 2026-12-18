@@ -33,8 +33,8 @@ function renderSetupForm() {
   const root = $("#setup-screen");
   root.innerHTML = `
     <div class="panel setup-card animate-in">
-      <img class="brand-wordmark" src="icons/qalam-yar-logo-horizontal.svg" alt="قلم یار — دستیار آموزشی و مدیریت معلمان" />
-      <h1 style="font-size:24px;text-align:center;margin-bottom:4px">به قلم یار خوش آمدید</h1>
+      <img class="brand-wordmark" src="icons/tak-madeh-logo-for-light.png" alt="تک ماده — دفتر مدیریت کلاسی" />
+      <h1 style="font-size:24px;text-align:center;margin-bottom:4px">به تک ماده خوش آمدید</h1>
       <p style="text-align:center;color:var(--color-ink-faint);font-size:11.5px;margin-bottom:var(--space-2)">دفتر مدیریت کلاسی</p>
       <p style="text-align:center;color:var(--color-ink-soft);font-size:13.5px;margin-bottom:var(--space-6)">
         فقط یک بار — اطلاعات کلاس خود را وارد کنید تا شروع کنیم
