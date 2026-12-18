@@ -3,17 +3,19 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>قلم یار — سامانه مدیریت کلاس</title>
+<title>تک ماده — دفتر مدیریت کلاسی</title>
 <meta name="theme-color" content="#F4F7FB" />
 <link rel="manifest" href="manifest.webmanifest?v=7" />
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="icons/favicon.ico" sizes="any" />
-<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="قلم یار" />
+<meta name="apple-mobile-web-app-title" content="تک ماده" />
+<meta property="og:title" content="تک ماده — دفتر مدیریت کلاسی" />
+<meta property="og:description" content="سامانه ساده مدیریت دانش‌آموزان، حضور و غیاب، تکالیف و گزارش‌های کلاسی" />
+<meta property="og:image" content="files (5)/tak-madeh-og-image.png" />
 <link rel="preload" href="assets/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css" />
 <link rel="stylesheet" href="css/tokens.css" />
@@ -56,14 +58,12 @@
 
 <!-- ===== SETUP SCREEN — populated by js/features/setup.js ===== -->
 <div id="setup-screen" hidden></div>
-
-<!-- ===== ADMIN / VICE-PRINCIPAL / راهبر / سرگروه VIEW ===== -->
-<!-- ===== APP SHELL — Phase 3+ fill in the real dashboard/pages ===== -->
+<!-- ===== TEACHER APP SHELL ===== -->
 <div id="app" hidden>
   <aside class="sidebar">
     <div class="sidebar__brand">
-      <span class="brand__mark brand__mark--image"><img src="icons/qalam-yar-icon.svg" alt="" /></span>
-      <span class="brand__title">قلم یار<small>سامانه مدیریت کلاس</small></span>
+      <span class="brand__mark brand__mark--image"><img src="icons/tak-madeh-icon.png" alt="" /></span>
+      <span class="brand__title">تک ماده<small>دفتر مدیریت کلاسی</small></span>
     </div>
     <nav class="nav-tabs">
       <button class="nav-tab is-active" data-view="dashboard"><svg class="icon"><use href="#i-grid"/></svg><span class="nav-tab__label">داشبورد</span></button>
@@ -73,8 +73,7 @@
       <button class="nav-tab" data-view="homework"><svg class="icon"><use href="#i-clipboard"/></svg><span class="nav-tab__label">تکالیف</span></button>
       <button class="nav-tab" data-view="discipline"><svg class="icon"><use href="#i-shield"/></svg><span class="nav-tab__label">انضباط</span></button>
       <button class="nav-tab" data-view="notes"><svg class="icon"><use href="#i-note"/></svg><span class="nav-tab__label">یادداشت‌ها</span></button>
-      <button class="nav-tab" data-view="progress"><svg class="icon"><use href="#i-chart"/></svg><span class="nav-tab__label">پیشرفت <span class="pro-badge">Pro</span></span></button>
-      <button class="nav-tab" data-view="planning"><svg class="icon"><use href="#i-map"/></svg><span class="nav-tab__label">برنامه‌ریزی</span></button>
+      <button class="nav-tab" data-view="progress"><svg class="icon"><use href="#i-chart"/></svg><span class="nav-tab__label">پیشرفت</span></button>
       <button class="nav-tab" data-view="reports"><svg class="icon"><use href="#i-report"/></svg><span class="nav-tab__label">گزارش‌ها</span></button>
       <button class="nav-tab" data-view="settings"><svg class="icon"><use href="#i-settings"/></svg><span class="nav-tab__label">تنظیمات</span></button>
     </nav>
@@ -83,7 +82,7 @@
   <div class="workspace">
     <header class="app-header">
       <div style="display:flex;align-items:center;gap:12px">
-        <span class="header-brand-mark"><img src="icons/qalam-yar-icon.svg" alt="" /></span>
+        <span class="header-brand-mark"><img src="icons/tak-madeh-icon.png" alt="" /></span>
         <div>
           <p class="app-header__school" id="header-school"></p>
           <h1 class="app-header__teacher" id="header-teacher"></h1>
@@ -113,15 +112,10 @@
             <p class="stat-card__value" id="stat-students">۰</p>
             <p class="stat-card__label">دانش‌آموزان</p>
           </article>
-          <article class="stat-card stat-card--b">
-            <div class="stat-card__icon"><svg class="icon"><use href="#i-book"/></svg></div>
-            <p class="stat-card__value" id="stat-lessons">۰</p>
-            <p class="stat-card__label">درس‌های امروز</p>
-          </article>
           <article class="stat-card stat-card--c">
             <div class="stat-card__icon"><svg class="icon"><use href="#i-clipboard"/></svg></div>
-            <p class="stat-card__value" id="stat-tomorrow-plan" style="font-size:15px">—</p>
-            <p class="stat-card__label">کارهای فردا</p>
+            <p class="stat-card__value" id="stat-todo-remaining" style="font-size:15px">۰</p>
+            <p class="stat-card__label">کارهای انجام‌نشده</p>
           </article>
           <article class="stat-card stat-card--d">
             <div class="stat-card__icon"><svg class="icon"><use href="#i-check-cal"/></svg></div>
@@ -132,32 +126,21 @@
 
         <div class="dashboard-grid">
           <section class="panel">
-            <div class="panel__header">
-              <div><span class="panel__eyebrow">برنامه امروز</span><h2 id="today-day-name">درس‌های امروز</h2></div>
-              <button type="button" class="btn btn--secondary btn--sm" data-goto="planning"><svg class="icon"><use href="#i-map"/></svg>ویرایش برنامه</button>
-            </div>
-            <div class="today-schedule" id="today-schedule"></div>
+            <div class="panel__header"><h2>فهرست کارها</h2></div>
+            <p style="font-size:11.5px;color:var(--color-ink-faint);margin-bottom:var(--space-3)">کارها را اضافه کنید و پس از انجام، تیک بزنید.</p>
+            <form id="todo-form" style="display:flex;gap:8px">
+              <input type="text" id="todo-input" placeholder="مثلاً بررسی دفترها" maxlength="120" style="flex:1" />
+              <button type="submit" class="btn btn--primary btn--sm">افزودن</button>
+            </form>
+            <ul id="todo-list" class="todo-list"></ul>
+            <p id="todo-status" style="font-size:11.5px;color:var(--color-success);margin-top:6px;min-height:1em" aria-live="polite"></p>
           </section>
 
-          <div style="display:flex;flex-direction:column;gap:var(--space-5)">
-            <section class="panel">
-              <div class="panel__header"><h2>کارهای فردا <span class="pro-badge">Pro</span> <span id="tomorrow-plan-date" style="font-size:12px;font-weight:600;color:var(--color-ink-faint)"></span></h2></div>
-              <p style="font-size:11.5px;color:var(--color-ink-faint);margin-bottom:var(--space-3)">هر کار را جدا بنویسید و «افزودن» بزنید؛ برنامه تا پایان فردا می‌ماند.</p>
-              <div id="tomorrow-plan-lock" hidden></div>
-              <div id="tomorrow-plan-form" style="display:flex;gap:8px">
-                <input type="text" id="tomorrow-plan-input" placeholder="مثلاً امتحان املا" maxlength="120" style="flex:1" />
-                <button class="btn btn--primary btn--sm" id="btn-save-tomorrow-plan">افزودن</button>
-              </div>
-              <ul id="tomorrow-plan-list" class="plan-list"></ul>
-              <p id="tomorrow-plan-status" style="font-size:11.5px;color:var(--color-success);margin-top:6px;min-height:1em"></p>
-            </section>
-
-            <section class="panel">
-              <div class="panel__header"><h2>یادداشت کلی امروز</h2></div>
-              <textarea id="dashboard-notes" rows="4" placeholder="یادداشت‌های سریع…" style="resize:vertical"></textarea>
-              <p style="font-size:11.5px;color:var(--color-ink-faint);margin-top:6px">به‌صورت خودکار ذخیره می‌شود · یادداشت کامل در فاز ۱۰</p>
-            </section>
-          </div>
+          <section class="panel">
+            <div class="panel__header"><h2>یادداشت کلی امروز</h2></div>
+            <textarea id="dashboard-notes" rows="4" placeholder="یادداشت‌های سریع…" style="resize:vertical"></textarea>
+            <p style="font-size:11.5px;color:var(--color-ink-faint);margin-top:6px">به‌صورت خودکار ذخیره می‌شود · یادداشت کامل در فاز ۱۰</p>
+          </section>
         </div>
 
         <section class="panel" style="margin-top:var(--space-5)">
@@ -170,7 +153,6 @@
             <button type="button" class="btn btn--secondary" data-goto="discipline"><svg class="icon"><use href="#i-shield"/></svg>ثبت انضباط</button>
             <button type="button" class="btn btn--secondary" data-goto="notes"><svg class="icon"><use href="#i-note"/></svg>یادداشت‌ها</button>
             <button type="button" class="btn btn--secondary" data-goto="progress"><svg class="icon"><use href="#i-chart"/></svg>پیشرفت دانش‌آموزان</button>
-            <button type="button" class="btn btn--secondary" data-goto="planning"><svg class="icon"><use href="#i-map"/></svg>برنامه‌ریزی</button>
             <button type="button" class="btn btn--secondary" data-goto="reports"><svg class="icon"><use href="#i-report"/></svg>تهیه کارنامه</button>
             <button type="button" class="btn btn--secondary" data-goto="settings"><svg class="icon"><use href="#i-settings"/></svg>تنظیمات</button>
           </div>
@@ -283,7 +265,7 @@
 
           <div class="eval-table-wrap">
             <table class="eval-table">
-              <thead><tr><th>دانش‌آموز</th><th>عالی</th><th>خوب</th><th>قابل قبول</th><th>نیاز به تلاش</th></tr></thead>
+              <thead><tr><th>دانش‌آموز</th><th>نیازمند به تلاش</th><th>قابل قبول</th><th>خوب</th><th>خیلی خوب</th></tr></thead>
               <tbody id="eval-tbody"></tbody>
             </table>
           </div>
@@ -409,42 +391,6 @@
               </div>
       </section>
 
-      <!-- ========== PLANNING (Phase 12) ========== -->
-      <section class="view" id="view-planning" data-view="planning" hidden>
-        <div class="pill-tabs" id="plan-tabs" style="margin-bottom:var(--space-5)">
-          <button type="button" class="pill-tab is-active" data-plan-tab="weekly">برنامه هفتگی</button>
-          <button type="button" class="pill-tab" data-plan-tab="performance">تحلیل عملکرد کلاس <span class="pro-badge">Pro</span></button>
-          <button type="button" class="pill-tab" data-plan-tab="budget">بودجه‌بندی سالانه</button>
-        </div>
-
-        <section class="panel" id="plan-weekly">
-          <div class="panel__header">
-            <h2>برنامه هفتگی کلاس</h2>
-            <button type="button" class="btn btn--secondary btn--sm" id="btn-edit-schedule"><svg class="icon"><use href="#i-edit"/></svg>ویرایش برنامه</button>
-            <div id="schedule-edit-actions" hidden style="display:flex;gap:8px">
-              <button type="button" class="btn btn--ghost btn--sm" id="btn-cancel-schedule">انصراف</button>
-              <button type="button" class="btn btn--primary btn--sm" id="btn-save-schedule"><svg class="icon"><use href="#i-check"/></svg>ثبت برنامه</button>
-            </div>
-          </div>
-          <p style="font-size:11.5px;color:var(--color-ink-faint);margin-bottom:var(--space-3)">برای جلوگیری از تغییر ناخواسته، ابتدا «ویرایش برنامه» را بزنید و در پایان «ثبت برنامه» را فراموش نکنید.</p>
-          <div class="schedule-grid" id="schedule-grid"></div>
-        </section>
-
-        <section id="plan-performance" hidden>
-          <section class="panel" style="margin-bottom:var(--space-4)" id="performance-summary"></section>
-          <div id="performance-insights" style="margin-bottom:var(--space-4)"></div>
-          <div id="performance-subjects"></div>
-        </section>
-
-        <section class="panel" id="plan-budget" hidden>
-          <div class="panel__header">
-            <div><h2>بودجه‌بندی سالانه</h2><span style="font-size:11.5px;color:var(--color-ink-faint)">ویژه‌ی <strong id="budget-grade-label">—</strong> (بر اساس اطلاعات ثبت‌شده در خوش‌آمدگویی)</span></div>
-            <div style="min-width:200px"><select id="budget-subject" class="select-control"></select></div>
-          </div>
-          <div class="plan-grid" id="budget-rows"></div>
-        </section>
-      </section>
-
       <!-- ========== REPORTS (Phase 13) ========== -->
       <section class="view" id="view-reports" data-view="reports" hidden>
         <div class="toolbar" style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-5);flex-wrap:wrap">
@@ -461,6 +407,7 @@
               <label for="rp-period">بازه گزارش</label>
               <select id="rp-period" class="select-control">
                 <option value="daily">روزانه</option>
+                <option value="custom">از روز تا روز</option>
                 <option value="weekly">هفتگی</option>
                 <option value="monthly">ماهانه</option>
                 <option value="term1" selected>نیمسال اول (مهر تا دی)</option>
@@ -468,8 +415,23 @@
               </select>
             </div>
             <div id="rp-month-picker" hidden style="min-width:140px"><label for="rp-month">ماه</label><select id="rp-month" class="select-control"></select></div>
+            <div id="rp-custom-range" class="report-date-range" hidden>
+              <div class="report-date-range__field">
+                <label for="rp-date-from">از تاریخ</label>
+                <button type="button" class="date-trigger report-date-range__button" id="rp-date-from" aria-label="انتخاب تاریخ شروع گزارش">
+                  <svg class="icon"><use href="#i-calendar"/></svg><span id="rp-date-from-label"></span>
+                </button>
+              </div>
+              <div class="report-date-range__field">
+                <label for="rp-date-to">تا تاریخ</label>
+                <button type="button" class="date-trigger report-date-range__button" id="rp-date-to" aria-label="انتخاب تاریخ پایان گزارش">
+                  <svg class="icon"><use href="#i-calendar"/></svg><span id="rp-date-to-label"></span>
+                </button>
+              </div>
+            </div>
           </div>
           <div style="display:flex;gap:8px">
+            <button type="button" class="btn btn--secondary" id="btn-edit-report-templates">متن‌های توصیفی</button>
             <button type="button" class="btn btn--secondary" id="btn-export-excel"><svg class="icon"><use href="#i-clipboard"/></svg>خروجی اکسل</button>
             <button type="button" class="btn btn--primary" id="btn-export-pdf"><svg class="icon"><use href="#i-print"/></svg>خروجی PDF</button>
           </div>
@@ -519,12 +481,6 @@
         </section>
 
         <section class="panel" style="margin-bottom:var(--space-5)">
-          <div class="panel__header"><h2>اشتراک</h2></div>
-          <div id="settings-plan"></div>
-          <button type="button" class="btn btn--primary" data-open-plans style="margin-top:var(--space-3)">مشاهدهٔ طرح‌ها و قیمت‌ها</button>
-        </section>
-
-        <section class="panel" style="margin-bottom:var(--space-5)">
           <div class="panel__header"><h2>حساب کاربری</h2></div>
           <button type="button" class="btn btn--secondary" id="btn-sign-out"><svg class="icon"><use href="#i-back"/></svg>خروج از حساب</button>
         </section>
@@ -538,15 +494,6 @@
     </main>
   </div>
 </div>
-
-<!-- MODAL: طرح‌ها و اشتراک -->
-<dialog class="modal" id="modal-plans">
-  <div class="modal__form">
-    <header class="modal__header"><h2>طرح‌ها و اشتراک</h2>
-      <button type="button" class="modal__close" data-close><svg class="icon"><use href="#i-close"/></svg></button></header>
-    <div class="modal__body" id="plans-body"></div>
-  </div>
-</dialog>
 
 <!-- MODAL: Jalali date picker (reusable) -->
 <dialog class="modal" id="modal-date">
@@ -591,6 +538,54 @@
     <footer class="modal__footer">
       <button type="button" class="btn btn--ghost" data-close>انصراف</button>
       <button type="submit" class="btn btn--primary" id="student-submit-btn">ذخیره</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="modal student-profile-modal" id="modal-student-profile">
+  <header class="modal__header">
+    <div><h2 id="student-profile-name">پرونده دانش‌آموز</h2><p id="student-profile-meta" class="student-profile-meta"></p></div>
+    <button type="button" class="modal__close" data-close aria-label="بستن"><svg class="icon"><use href="#i-close"/></svg></button>
+  </header>
+  <div class="student-profile-body">
+    <div class="pill-tabs student-profile-tabs" id="student-profile-tabs">
+      <button type="button" class="pill-tab is-active" data-profile-tab="overview">نمای کلی</button>
+      <button type="button" class="pill-tab" data-profile-tab="evaluations">ارزیابی‌ها</button>
+      <button type="button" class="pill-tab" data-profile-tab="attendance">حضور و غیاب</button>
+      <button type="button" class="pill-tab" data-profile-tab="homework">تکالیف و انضباط</button>
+      <button type="button" class="pill-tab" data-profile-tab="notes">یادداشت</button>
+    </div>
+    <div id="student-profile-content"></div>
+  </div>
+  <footer class="modal__footer">
+    <button type="button" class="btn btn--secondary" id="student-profile-edit">ویرایش پرونده</button>
+    <button type="button" class="btn btn--ghost" data-close>بستن</button>
+  </footer>
+</dialog>
+
+<dialog class="modal" id="modal-report-templates">
+  <form class="modal__form" id="report-template-form">
+    <header class="modal__header"><h2>بانک متن‌های توصیفی</h2>
+      <button type="button" class="modal__close" data-close aria-label="بستن"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <div class="modal__body">
+      <label for="report-template-subject">متن برای درس</label>
+      <select class="select-control" id="report-template-subject">
+        <option value="general">متن عمومی همه‌ی درس‌ها</option>
+      </select>
+      <p class="student-profile-meta">برای شخصی‌سازی از {student}، {subject} و {topic} استفاده کنید.</p>
+      <label for="report-template-excellent">عملکرد خیلی خوب</label>
+      <textarea id="report-template-excellent" rows="3" required></textarea>
+      <label for="report-template-good">عملکرد خوب</label>
+      <textarea id="report-template-good" rows="3" required></textarea>
+      <label for="report-template-acceptable">عملکرد قابل قبول</label>
+      <textarea id="report-template-acceptable" rows="3" required></textarea>
+      <label for="report-template-needs-improvement">نیازمند به تلاش</label>
+      <textarea id="report-template-needs-improvement" rows="3" required></textarea>
+      <p id="report-template-status" class="student-profile-meta" aria-live="polite"></p>
+    </div>
+    <footer class="modal__footer">
+      <button type="button" class="btn btn--ghost" data-close>انصراف</button>
+      <button type="submit" class="btn btn--primary">ذخیره متن‌ها</button>
     </footer>
   </form>
 </dialog>

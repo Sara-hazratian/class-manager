@@ -1,10 +1,10 @@
 /* ============================================================
-   SERVICE WORKER — offline support for قلم یار.
+   SERVICE WORKER — offline support for تک ماده.
    ------------------------------------------------------------
    Bump CACHE_NAME whenever any precached file changes so
    returning users get the update instead of a stale cache.
    ============================================================ */
-const CACHE_NAME = "ghalam-yar-v9";
+const CACHE_NAME = "tak-madeh-v18";
 
 const PRECACHE_URLS = [
   "./",
@@ -12,13 +12,13 @@ const PRECACHE_URLS = [
   "./manifest.webmanifest?v=9",
   "./icons/favicon.svg",
   "./icons/favicon.ico",
-  "./icons/favicon-16.png",
-  "./icons/favicon-32.png",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/qalam-yar-icon.svg",
-  "./icons/qalam-yar-logo-horizontal.svg",
+  "./icons/tak-madeh-icon.png",
+  "./icons/tak-madeh-logo-for-light.png",
+  "./icons/tak-madeh-logo-for-dark.png",
+  "./files (5)/tak-madeh-og-image.png",
   "./css/fonts.css",
   "./css/tokens.css",
   "./css/base.css",
@@ -49,8 +49,6 @@ const PRECACHE_URLS = [
   "./js/features/discipline.js",
   "./js/features/notes.js",
   "./js/features/progress.js",
-  "./js/features/planning.js",
-  "./js/features/plans.js",
   "./js/features/reports.js",
   "./js/features/settings.js",
   "./js/features/reset.js",
