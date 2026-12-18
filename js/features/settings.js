@@ -58,7 +58,7 @@ function downloadBackup() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `classpilot-backup-${todayISO()}.json`;
+  a.download = `tak-madeh-backup-${todayISO()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
   toast("فایل پشتیبان دانلود شد");
@@ -87,7 +87,7 @@ function restoreBackup(file) {
       alert(`بازیابی با موفقیت انجام شد (${result.restoredKeys.length} بخش بازیابی شد). صفحه بارگذاری مجدد می‌شود.`);
       window.location.reload();
     } catch (err) {
-      console.error("ClassPilot restore failed:", err);
+      console.error("تک ماده restore failed:", err);
       alert(`بازیابی ناموفق بود: ${translateError(err)}\n\nلطفاً دوباره تلاش کنید یا این پیام را برای بررسی نگه دارید.`);
     }
   };
@@ -119,7 +119,7 @@ export function initSettings() {
       document.dispatchEvent(new Event("data:changed")); // budgeting/etc. re-scope to the (possibly new) grade
       toast("تنظیمات ذخیره شد");
     } catch (err) {
-      console.error("ClassPilot: settings save failed", err);
+      console.error("تک ماده: settings save failed", err);
       alert("ذخیره‌سازی ناموفق بود — اتصال اینترنت را چک کنید و دوباره تلاش کنید.");
     } finally {
       submitBtn.disabled = false;

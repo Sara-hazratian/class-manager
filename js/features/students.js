@@ -412,7 +412,7 @@ export function initStudents() {
       renderStudents(); notify(); toast("ذخیره شد");
       $("#modal-student").close();
     } catch (err) {
-      console.error("ClassPilot: student save failed", err);
+      console.error("تک ماده: student save failed", err);
       const message = translateError(err);
       errorEl.textContent = message;
       errorEl.style.fontWeight = "700";

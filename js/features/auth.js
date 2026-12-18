@@ -26,7 +26,7 @@ export async function signOut() {
 
 export async function getSession() {
   const { data, error } = await sb.auth.getSession();
-  if (error) { console.error("ClassPilot: getSession failed", error); return null; }
+  if (error) { console.error("تک ماده: getSession failed", error); return null; }
   return data.session;
 }
 

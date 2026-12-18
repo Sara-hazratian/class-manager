@@ -21,7 +21,7 @@ async function runReset() {
   try {
     await resetEverything();
   } catch (err) {
-    console.error("ClassPilot: reset failed", err);
+    console.error("تک ماده: reset failed", err);
     alert("پاک کردن اطلاعات با خطا مواجه شد — اتصال اینترنت را چک کنید و دوباره تلاش کنید.");
     return;
   }
