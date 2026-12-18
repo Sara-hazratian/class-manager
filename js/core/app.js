@@ -1,16 +1,20 @@
 /* ============================================================
-   APP ENTRY POINT — قلم یار
+   APP ENTRY POINT — تک ماده
    ------------------------------------------------------------
    Boot sequence: Sign in/Sign up (Auth) → route by role:
      - teacher: Setup (if profile incomplete) → main app shell
    - teacher: main class management app
    ============================================================ */
-import { initPlans } from "../features/plans.js";
-import { isSetupComplete, loadProfile, loadAllCollections, enablePreviewMode, getProfile, refreshSubscription } from "../data/store.js";
+import {
+  isSetupComplete, loadProfile, loadAllCollections, enablePreviewMode, getProfile,
+  refreshSubscription,
+} from "../data/store.js";
 import { initTheme } from "./theme.js";
 import { initModals, toast } from "./ui.js";
 import { initRouter, switchView } from "./router.js";
-import { initAuth, getSession, ensureProfile, cleanOAuthParams } from "../features/auth.js";
+import {
+  initAuth, getSession, ensureProfile, cleanOAuthParams,
+} from "../features/auth.js";
 import { initSetup } from "../features/setup.js";
 import { initHeader } from "./header.js";
 import { initDashboard } from "../features/dashboard.js";
@@ -22,7 +26,6 @@ import { initHomework } from "../features/homework.js";
 import { initDiscipline } from "../features/discipline.js";
 import { initNotes } from "../features/notes.js";
 import { initProgress } from "../features/progress.js";
-import { initPlanning } from "../features/planning.js";
 import { initReports } from "../features/reports.js";
 import { initSettings } from "../features/settings.js";
 const SCREENS = ["auth-screen", "setup-screen", "app"];
@@ -53,19 +56,18 @@ async function boot() {
   await afterAuthSuccess();
 }
 
-/** Runs right after a successful sign-in/sign-up, and on every fresh page
-    load where a session already exists. Only two possible destinations:
-    the teacher's own class, or a parent's read-only view of their child. */
+/** Routes signed-in users to the teacher workspace. */
 async function afterAuthSuccess() {
   let profile = await loadProfile();
   if (!profile) {
-    // اولین ورود با SSO: پروفایل را بساز (نقش از صفحه‌ی ورود)
     try { await ensureProfile(); profile = await loadProfile(); }
     catch (err) { console.error("ClassPilot: ensureProfile failed", err); }
   }
-  if (!profile) { showScreen("auth-screen"); initAuth(); return; }
-
-  // Everyone else (teacher — the only other role that exists) lands here.
+  if (!profile) {
+    showScreen("auth-screen");
+    initAuth("ساخت حساب انجام نشد. دوباره تلاش کنید.");
+    return;
+  }
   if (!isSetupComplete()) {
     showScreen("setup-screen");
     initSetup(showApp);
@@ -88,10 +90,8 @@ export async function showApp() {
   initDiscipline();
   initNotes();
   initProgress();
-  initPlanning();
   initReports();
   initSettings();
-  initPlans();
   switchView("dashboard");
 }
 

@@ -372,8 +372,13 @@ function dbToTask(r) { return { id: r.id, text: r.text, done: r.done }; }
 export async function setTasks(newList) {
   const oldList = tasksCache;
   tasksCache = newList;
-  try { await diffAndSync("tasks", oldList, newList, taskToDb); }
-  catch (err) { logSyncError("tasks", err); }
+  if (previewModeActive) return;
+  try {
+    await diffAndSync("tasks", oldList, newList, taskToDb);
+  } catch (err) {
+    tasksCache = oldList;
+    throw err;
+  }
 }
 
 /* ================================================================
@@ -395,6 +400,24 @@ let settingsCache = { generalNotes: "", schedule: defaultSchedule(), annualPlan:
 export const getGeneralNotes = () => settingsCache.generalNotes;
 export const getSchedule = () => settingsCache.schedule;
 export const getAnnualPlan = () => settingsCache.annualPlan;
+
+const REPORT_TEMPLATES_KEY = "tak-madeh-report-templates";
+const reportTemplatesKey = () => `${REPORT_TEMPLATES_KEY}:${currentUserId || "preview"}`;
+export function getReportTemplates() {
+  const saved = localStorage.getItem(reportTemplatesKey());
+  if (!saved) return {};
+  const parsed = JSON.parse(saved);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("قالب‌های توصیفی ذخیره‌شده معتبر نیستند.");
+  }
+  return parsed;
+}
+export function setReportTemplates(templates) {
+  if (!templates || typeof templates !== "object" || Array.isArray(templates)) {
+    throw new Error("قالب‌های توصیفی معتبر نیستند.");
+  }
+  localStorage.setItem(reportTemplatesKey(), JSON.stringify(templates));
+}
 
 async function upsertTeacherSettings(patch) {
   const teacherId = await requireUserId();
@@ -794,6 +817,7 @@ export function exportBackup() {
       attendance: attendanceCache, evaluations: evaluationsCache, homework: homeworkCache,
       discipline: disciplineCache, labs: labsCache, tasks: tasksCache,
       generalNotes: settingsCache.generalNotes, schedule: settingsCache.schedule, annual: settingsCache.annualPlan,
+      reportTemplates: getReportTemplates(),
     },
   };
 }

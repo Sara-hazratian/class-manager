@@ -26,8 +26,16 @@ let dateNav = null;
 function recordFor(studentId) {
   return getAttendance().find(a => a.studentId === studentId && a.date === date);
 }
+function ensureDayDefaults(list) {
+  getActiveStudents().forEach(student => {
+    if (!list.some(record => record.studentId === student.id && record.date === date)) {
+      list.push({ id: uid("at"), studentId: student.id, date, status: "present", lateMinutes: null, earlyExit: false, exit: "" });
+    }
+  });
+}
 function upsert(studentId, patch) {
   const list = getAttendance();
+  ensureDayDefaults(list);
   const i = list.findIndex(a => a.studentId === studentId && a.date === date);
   if (i >= 0) list[i] = { ...list[i], ...patch };
   else list.push({ id: uid("at"), studentId, date, status: null, lateMinutes: null, earlyExit: false, exit: "", ...patch });
@@ -45,7 +53,7 @@ export function renderAttendance() {
   if (!students.length) { tbody.innerHTML = ""; updateCounts(); return; }
 
   tbody.innerHTML = students.map(s => {
-    const r = recordFor(s.id);
+    const r = recordFor(s.id) || { status: "present", lateMinutes: null, earlyExit: false, exit: "" };
     const isPresent = r?.status === "present";
 
     // Late/early-exit are only meaningful (and only shown) once "حاضر" is
@@ -95,19 +103,22 @@ export function renderAttendance() {
 
 function updateCounts() {
   const recs = getAttendance().filter(a => a.date === date);
-  const n = predicate => fa(recs.filter(predicate).length);
-  $("#c-present").textContent = n(r => r.status === "present");
-  $("#c-absent").textContent = n(r => r.status === "absent");
-  $("#c-late").textContent = n(r => r.status === "present" && r.lateMinutes != null);
-  $("#c-left").textContent = n(r => r.status === "present" && r.earlyExit);
+  const activeIds = new Set(getActiveStudents().map(student => student.id));
+  const activeRecords = recs.filter(record => activeIds.has(record.studentId));
+  const absent = activeRecords.filter(record => record.status === "absent").length;
+  $("#c-present").textContent = fa(Math.max(0, activeIds.size - absent));
+  $("#c-absent").textContent = fa(absent);
+  $("#c-late").textContent = fa(activeRecords.filter(record => record.status === "present" && record.lateMinutes != null).length);
+  $("#c-left").textContent = fa(activeRecords.filter(record => record.status === "present" && record.earlyExit).length);
 }
 
 export function todayAttendanceRate() {
   const students = getActiveStudents();
   const recs = getAttendance().filter(a => a.date === todayISO());
-  if (!students.length || !recs.length) return null;
-  const present = recs.filter(r => r.status === "present").length;
-  return Math.round((present / students.length) * 100);
+  if (!students.length) return null;
+  const activeIds = new Set(students.map(student => student.id));
+  const absent = recs.filter(record => activeIds.has(record.studentId) && record.status === "absent").length;
+  return Math.round(((students.length - absent) / students.length) * 100);
 }
 
 function markAllPresent() {
@@ -123,10 +134,7 @@ function markAllPresent() {
 }
 
 export function initAttendance() {
-  $("#btn-all-present")?.addEventListener("click", () => {
-    if (!getActiveStudents().length) return;
-    if (confirm(`وضعیت همه دانش‌آموزان برای ${date === todayISO() ? "امروز" : "این تاریخ"} «حاضر» ثبت شود؟ می‌توانید بعداً موارد استثنا را تغییر دهید.`)) markAllPresent();
-  });
+  $("#btn-all-present")?.addEventListener("click", markAllPresent);
   dateNav = mountDateNav($("#att-date-nav"), { getDate: () => date, onChange: iso => { date = iso; renderAttendance(); } });
   onViewChange(name => { if (name === "attendance") { date = todayISO(); dateNav.refresh(); renderAttendance(); } });
   renderAttendance();

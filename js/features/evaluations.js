@@ -19,10 +19,10 @@ import { switchView, registerTitle } from "../core/router.js";
 registerTitle("lesson", "ارزشیابی درس");
 
 export const LEVELS = [
-  { id: "excellent",         label: "عالی" },
-  { id: "good",              label: "خوب" },
+  { id: "needs-improvement", label: "نیازمند به تلاش" },
   { id: "acceptable",        label: "قابل قبول" },
-  { id: "needs-improvement", label: "نیاز به تلاش" },
+  { id: "good",              label: "خوب" },
+  { id: "excellent",         label: "خیلی خوب" },
 ];
 
 const KINDS = {
@@ -142,7 +142,7 @@ export function renderEvalTable() {
     return `<tr>
       <td class="eval-table__student"><span class="student-card__avatar" style="width:30px;height:30px;font-size:12px">${initials(s.name)}</span>${esc(s.name)}</td>
       ${LEVELS.map(l => `<td><button type="button" class="level-btn ${rec?.level === l.id ? "is-active" : ""}"
-          data-level="${l.id}" data-student="${s.id}" title="${l.label}">${l.label[0]}</button></td>`).join("")}
+          data-level="${l.id}" data-student="${s.id}" title="${l.label}">${l.id === "excellent" ? "خخ" : l.label[0]}</button></td>`).join("")}
     </tr>`;
   }).join("");
 

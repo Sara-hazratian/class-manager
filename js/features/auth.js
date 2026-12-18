@@ -1,27 +1,14 @@
 /* ============================================================
    AUTH (v9) — ورود یکپارچه (SSO) با Google از طریق Supabase OAuth.
    ------------------------------------------------------------
-   ورود معلم با Google → بازگشت به
-   برنامه (PKCE) → app.js پروفایل را می‌خواند؛ اگر هنوز نبود، با
-   ensureProfile() یکی می‌سازد (RPC در sso-setup.sql).
+   ورود معلم با Google → بازگشت به برنامه (PKCE) → ادامه مراحل حساب.
    ورود پیامکی/OTP و دکمه‌های پیش‌نمایش تستی حذف شده‌اند.
    ============================================================ */
 import { sb } from "../data/supabase-client.js";
-import { $, $$ } from "../core/ui.js";
+import { $ } from "../core/ui.js";
+import { toggleMode } from "../core/theme.js";
 
-const ROLE_KEY = "classpilot.pendingRole";
-
-let role = "teacher";
-
-function readStoredRole() {
-  try { return "teacher"; }
-  catch { return "teacher"; }
-}
-function storeRole(r) { try { localStorage.setItem(ROLE_KEY, r); } catch { /* ignore */ } }
-function clearStoredRole() { try { localStorage.removeItem(ROLE_KEY); } catch { /* ignore */ } }
-
-export async function signInWithGoogle(selectedRole) {
-  storeRole(selectedRole);
+export async function signInWithGoogle() {
   const { error } = await sb.auth.signInWithOAuth({
     provider: "google",
     options: {
@@ -43,13 +30,10 @@ export async function getSession() {
   return data.session;
 }
 
-/** اگر کاربر تازه با Google آمده و ردیف پروفایل ندارد، می‌سازد.
-    نقش از انتخاب صفحه‌ی ورود (ذخیره‌شده قبل از ریدایرکت) می‌آید. */
+/** پروفایل اولیه معلم را در پایگاه داده ایجاد می‌کند. */
 export async function ensureProfile() {
-  const wanted = readStoredRole();
-  const { error } = await sb.rpc("ensure_profile", { p_role: wanted });
+  const { error } = await sb.rpc("ensure_profile", { p_role: "teacher" });
   if (error) throw error;
-  clearStoredRole();
 }
 
 /** پاک‌کردن پارامترهای OAuth (?code=…) از آدرس بعد از بازگشت. */
@@ -62,32 +46,49 @@ export function cleanOAuthParams() {
 function renderAuthForm(errorMsg = "") {
   const root = $("#auth-screen");
   root.innerHTML = `
-    <div class="panel setup-card animate-in">
-      <img class="brand-wordmark" src="icons/qalam-yar-logo-horizontal.svg" alt="قلم یار — دستیار آموزشی و مدیریت معلمان" />
-      <h1 style="font-size:24px;text-align:center;margin-bottom:4px">ورود به قلم یار</h1>
-      <p style="text-align:center;color:var(--color-ink-faint);font-size:12.5px;margin-bottom:var(--space-5)">سامانه مدیریت کلاس درس</p>
+    <div class="auth-card animate-in">
+      <button type="button" class="auth-theme-toggle" id="auth-theme-toggle" data-mode-toggle aria-label="تغییر حالت روشن و تیره">
+        <svg class="icon auth-theme-toggle__moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon auth-theme-toggle__sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      </button>
 
-      <button type="button" class="btn btn--primary btn--lg btn--block" id="google-btn">ورود با Google</button>
-      <p id="auth-error" style="color:var(--color-danger);font-size:12.5px;text-align:right;min-height:1em;margin-top:8px">${errorMsg}</p>
-      <p style="text-align:center;font-size:11px;color:var(--color-ink-faint);margin-top:var(--space-2)">
-        اولین ورود، حساب شما را به‌صورت خودکار می‌سازد.
-      </p>
+      <header class="auth-card__header">
+        <h1>خوش آمدید</h1>
+        <p>برای ورود یا ساخت حساب، ادامه دهید</p>
+      </header>
+
+      <div class="auth-card__actions">
+        <button type="button" class="auth-google-btn" id="google-btn">ادامه با Google</button>
+        <p id="auth-error" class="auth-error"></p>
+        <button type="button" id="auth-sign-out" class="auth-sign-out" ${errorMsg ? "" : "hidden"}>خروج از حساب</button>
+      </div>
     </div>`;
 
-  $("#google-btn").addEventListener("click", async e => {
+  const googleBtn = $("#google-btn");
+  $("#auth-error").textContent = errorMsg;
+
+  googleBtn.addEventListener("click", async e => {
     const btn = e.currentTarget;
     btn.disabled = true;
-    btn.textContent = "در حال انتقال به Google…";
-    try { await signInWithGoogle(role); }
+    btn.textContent = "در حال انتقال…";
+    try { await signInWithGoogle(); }
     catch (err) {
       btn.disabled = false;
-      btn.textContent = "ورود با Google";
+      btn.textContent = "ادامه";
       $("#auth-error").textContent = err.message || "خطایی رخ داد. دوباره تلاش کنید.";
     }
   });
+
+  $("#auth-theme-toggle").addEventListener("click", () => {
+    toggleMode();
+  });
+
+  $("#auth-sign-out").addEventListener("click", async () => {
+    await signOut();
+    window.location.reload();
+  });
 }
 
-export function initAuth() {
-  role = readStoredRole();
-  renderAuthForm();
+export function initAuth(errorMsg = "") {
+  renderAuthForm(errorMsg);
 }
