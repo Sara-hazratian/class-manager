@@ -18,7 +18,7 @@ const PRECACHE_URLS = [
   "./icons/tak-madeh-icon.png",
   "./icons/tak-madeh-logo-for-light.png",
   "./icons/tak-madeh-logo-for-dark.png",
-  "./files (5)/tak-madeh-og-image.png",
+  "./icons/tak-madeh-og-image.png",
   "./css/fonts.css",
   "./css/tokens.css",
   "./css/base.css",
