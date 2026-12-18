@@ -33,7 +33,7 @@ const SCREENS = ["auth-screen", "setup-screen", "app"];
 function registerServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
   navigator.serviceWorker.register("sw.js").catch(err => {
-    console.error("ClassPilot: service worker registration failed", err);
+    console.error("تک ماده: service worker registration failed", err);
   });
 }
 
@@ -61,7 +61,7 @@ async function afterAuthSuccess() {
   let profile = await loadProfile();
   if (!profile) {
     try { await ensureProfile(); profile = await loadProfile(); }
-    catch (err) { console.error("ClassPilot: ensureProfile failed", err); }
+    catch (err) { console.error("تک ماده: ensureProfile failed", err); }
   }
   if (!profile) {
     showScreen("auth-screen");
@@ -110,7 +110,7 @@ else boot();
 window.addEventListener("classpilot:sync-error", e => {
   const { collection, raw } = e.detail || {};
   toast(`ذخیره نشد (${collection}): ${raw}`, "error");
-  console.warn("ClassPilot sync error:", collection, raw);
+  console.warn("تک ماده sync error:", collection, raw);
 });
 
 // پیام سبز: یعنی نوشتن در دیتابیس واقعاً انجام شد.

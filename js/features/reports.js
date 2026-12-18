@@ -383,7 +383,7 @@ function saveReportTemplateForm(event) {
     renderReport();
     toast("بانک متن‌های توصیفی ذخیره شد");
   } catch (error) {
-    console.error("ClassPilot: report template save failed", error);
+    console.error("تک ماده: report template save failed", error);
     const message = error.message || "ذخیره متن‌ها ناموفق بود.";
     $("#report-template-status").textContent = message;
     toast(message, "error");
@@ -445,7 +445,7 @@ function exportExcel() {
   addSheet(attSheet, "حضور و غیاب", [18, 10, 12, 12, 28, 12, 28]);
   addSheet(dpSheet, "انضباط", [18, 12, 10, 30]);
 
-  XLSX.writeFile(wb, `classpilot-report-${todayISO()}.xlsx`);
+  XLSX.writeFile(wb, `tak-madeh-report-${todayISO()}.xlsx`);
   toast("فایل اکسل دانلود شد");
 }
 

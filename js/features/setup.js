@@ -113,7 +113,7 @@ function renderSetupForm() {
       await onSetupComplete();
     } catch (err) {
       errorEl.textContent = "ذخیره‌سازی ناموفق بود — اتصال اینترنت را چک کنید و دوباره تلاش کنید.";
-      console.error("ClassPilot: setup save failed", err);
+      console.error("تک ماده: setup save failed", err);
       submitBtn.disabled = false;
     }
   });

@@ -82,7 +82,7 @@ async function doDiffAndSync(table, oldList, newList, toDbRow) {
 }
 
 function logSyncError(collection, err) {
-  console.error(`ClassPilot: failed to sync "${collection}" to the database`, err);
+  console.error(`تک ماده: failed to sync "${collection}" to the database`, err);
   // به کاربر هم نشان بده — وگرنه داده فقط در حافظه‌ی صفحه می‌ماند و با تازه‌سازی می‌پرد.
   try {
     const raw = err && (err.message || err.details || err.code) ? `${err.code ? err.code + " — " : ""}${err.message || err.details}` : String(err);
@@ -124,7 +124,7 @@ export async function loadProfile() {
   currentUserId = userData.user.id;
 
   const { data, error } = await sb.from("profiles").select("*").eq("id", userData.user.id).single();
-  if (error) { console.error("ClassPilot: could not load profile", error); profileCache = null; return null; }
+  if (error) { console.error("تک ماده: could not load profile", error); profileCache = null; return null; }
 
   profileCache = dbRowToProfile(data);
   return profileCache;
@@ -543,7 +543,7 @@ export async function refreshSubscription() {
       pending: !!data?.pending_payment,
     };
   } catch (err) {
-    console.error("ClassPilot: could not read subscription status (is monetization-setup.sql run?)", err);
+    console.error("تک ماده: could not read subscription status (is monetization-setup.sql run?)", err);
     subscriptionCache = { ...FREE_SUB };
   }
   return before !== JSON.stringify(subscriptionCache);
@@ -628,7 +628,7 @@ export async function refreshParentPro() {
     if (error) throw error;
     parentProCache = { linked: !!data?.linked, active: !!data?.active };
   } catch (err) {
-    console.error("ClassPilot: could not read parent access status (is pro-setup.sql run?)", err);
+    console.error("تک ماده: could not read parent access status (is pro-setup.sql run?)", err);
     parentProCache = { linked: false, active: false };
   }
   return before !== JSON.stringify(parentProCache);
@@ -654,7 +654,7 @@ export async function loadAllCollections() {
     sb.from("teacher_settings").select("*").eq("teacher_id", teacherId).maybeSingle(),
   ]);
 
-  const check = (res, label) => { if (res.error) console.error(`ClassPilot: failed to load "${label}"`, res.error); return res.data || []; };
+  const check = (res, label) => { if (res.error) console.error(`تک ماده: failed to load "${label}"`, res.error); return res.data || []; };
 
   studentsCache = check(students, "students").map(dbToStudent);
   groupsCache = check(groups, "groups").map(dbToGroup);
@@ -692,7 +692,7 @@ export async function loadParentData() {
     fetchAll(sb, "homework", null),
     fetchAll(sb, "discipline", null),
   ]);
-  const check = (res, label) => { if (res.error) console.error(`ClassPilot: failed to load "${label}" for parent`, res.error); return res.data || []; };
+  const check = (res, label) => { if (res.error) console.error(`تک ماده: failed to load "${label}" for parent`, res.error); return res.data || []; };
 
   studentsCache = check(students, "students").map(dbToStudent);
   attendanceCache = check(attendance, "attendance").map(dbToAttendance);
@@ -719,7 +719,7 @@ export async function refreshStudents() {
   const teacherId = await requireUserId();
   const { sb } = await import("./supabase-client.js");
   const { data, error } = await sb.from("students").select("*").eq("teacher_id", teacherId);
-  if (error) { console.error("ClassPilot: failed to refresh students", error); return; }
+  if (error) { console.error("تک ماده: failed to refresh students", error); return; }
   studentsCache = (data || []).map(dbToStudent);
   markSynced("students", studentsCache);
 }
@@ -745,7 +745,7 @@ export async function getTomorrowPlan() {
   const teacherId = await requireUserId();
   const { sb } = await import("./supabase-client.js");
   const { data, error } = await sb.from("daily_plans").select("text").eq("teacher_id", teacherId).eq("plan_date", tomorrowISO()).maybeSingle();
-  if (error) { console.error("ClassPilot: could not load tomorrow's plan", error); return ""; }
+  if (error) { console.error("تک ماده: could not load tomorrow's plan", error); return ""; }
   return data?.text || "";
 }
 
@@ -772,7 +772,7 @@ export async function loadChildTomorrowPlan(teacherId) {
   const { tomorrowISO } = await import("../utils/jalali.js");
   const { sb } = await import("./supabase-client.js");
   const { data, error } = await sb.from("daily_plans").select("text").eq("teacher_id", teacherId).eq("plan_date", tomorrowISO()).maybeSingle();
-  if (error) { console.error("ClassPilot: could not load child's tomorrow plan", error); return ""; }
+  if (error) { console.error("تک ماده: could not load child's tomorrow plan", error); return ""; }
   return data?.text || "";
 }
 
@@ -786,7 +786,7 @@ export async function resetEverything() {
   const tables = ["attendance", "evaluations", "homework", "discipline", "labs", "tasks", "parent_links", "students", "groups", "teacher_settings"];
   for (const table of tables) {
     const { error } = await sb.from(table).delete().eq("teacher_id", teacherId);
-    if (error) console.error(`ClassPilot: failed to clear "${table}" during reset`, error);
+    if (error) console.error(`تک ماده: failed to clear "${table}" during reset`, error);
   }
   // Also clear the class-specific profile fields so isSetupComplete() goes
   // false and the teacher lands back on Setup to build the new class —
@@ -794,7 +794,7 @@ export async function resetEverything() {
   const { error: profileError } = await sb.from("profiles")
     .update({ school_name: null, grade: null, class_name: null, academic_year: null })
     .eq("id", teacherId);
-  if (profileError) console.error("ClassPilot: failed to clear profile during reset", profileError);
+  if (profileError) console.error("تک ماده: failed to clear profile during reset", profileError);
 
   studentsCache = []; groupsCache = []; attendanceCache = []; evaluationsCache = [];
   homeworkCache = []; disciplineCache = []; labsCache = []; tasksCache = [];
@@ -811,7 +811,7 @@ export async function resetEverything() {
    ================================================================ */
 export function exportBackup() {
   return {
-    app: "ClassPilot", exportedAt: new Date().toISOString(),
+    app: "تک ماده", exportedAt: new Date().toISOString(),
     data: {
       profile: profileCache, students: studentsCache, groups: groupsCache,
       attendance: attendanceCache, evaluations: evaluationsCache, homework: homeworkCache,
